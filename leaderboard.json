@@ -12,7 +12,11 @@
       "playerId": "32776c90-afba-4a3e-90b3-149430679382",
       "level": "a1",
       "version": "45d7da0ce23ca14f092f43abf9f5b1d4076d21a14e1fc9f3ec1d2ddf685fe83a",
-      "startedAt": 1797511500649
+      "startedAt": 1797511500649,
+      "finishedAt": 1797511531045,
+      "timeMs": 30396,
+      "score": 9,
+      "answered": 13
     }
   }
 }
