@@ -1,5 +1,18 @@
 {
   "schema": 1,
-  "players": {},
-  "runs": {}
+  "players": {
+    "32776c90-afba-4a3e-90b3-149430679382": {
+      "username": "pandu",
+      "secretHash": "e7e4b2a04dc852d8442ae78b44e250b6478c170c8a914fd6c8019f15a64af6f4",
+      "lastStart": 1797511500649
+    }
+  },
+  "runs": {
+    "0079fc70-337b-4095-89b7-27091e768b59": {
+      "playerId": "32776c90-afba-4a3e-90b3-149430679382",
+      "level": "a1",
+      "version": "45d7da0ce23ca14f092f43abf9f5b1d4076d21a14e1fc9f3ec1d2ddf685fe83a",
+      "startedAt": 1797511500649
+    }
+  }
 }
