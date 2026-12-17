@@ -1,0 +1,216 @@
+[
+  {
+    "id": "a1",
+    "title": "Assignment 01",
+    "subtitle": "Language foundations, regular expressions & FSA",
+    "questions": [
+      {
+        "id": "a1q4",
+        "number": 4,
+        "topic": "Language foundations",
+        "marks": 1,
+        "prompt": "The language processing applications differ from other data processing applications in terms of their:",
+        "options": [
+          "Use of rules of language",
+          "Memory of knowledge of language",
+          "Use of knowledge of language",
+          "Use of knowledge of data"
+        ],
+        "correct": 2,
+        "explanation": "Language processing applications distinguish themselves by using knowledge of natural language, including its structure and meaning."
+      },
+      {
+        "id": "a1q5",
+        "number": 5,
+        "topic": "Morphology",
+        "marks": 1,
+        "prompt": "______ captures information about the shape and behaviour of words in the context.",
+        "options": [
+          "Morphology",
+          "Phonetics and phonology",
+          "Pragmatics",
+          "Lexical semantics"
+        ],
+        "correct": 0,
+        "explanation": "Morphology studies word structure, formation and variations in word forms."
+      },
+      {
+        "id": "a1q6",
+        "number": 6,
+        "topic": "Semantics",
+        "marks": 1,
+        "prompt": "______ deals with knowledge of meaning of the component words.",
+        "options": [
+          "Phonetics and phonology",
+          "Pragmatics",
+          "Morphology",
+          "Lexical semantics"
+        ],
+        "correct": 3,
+        "explanation": "Lexical semantics studies the meanings of individual words and their semantic relationships."
+      },
+      {
+        "id": "a1q7",
+        "number": 7,
+        "topic": "Semantics",
+        "marks": 1,
+        "prompt": "______ deals with knowledge of how components combine to form larger meanings.",
+        "options": [
+          "Morphology",
+          "Phonetics and phonology",
+          "Compositional semantics",
+          "Pragmatics"
+        ],
+        "correct": 2,
+        "explanation": "Compositional semantics explains how the meaning of a larger expression arises from the meanings of its parts and their combination."
+      },
+      {
+        "id": "a1q8",
+        "number": 8,
+        "topic": "Syntax",
+        "marks": 1,
+        "prompt": "______ deals with ordering and grouping of words.",
+        "options": [
+          "Phonetics and phonology",
+          "Morphology",
+          "Syntax",
+          "Pragmatics"
+        ],
+        "correct": 2,
+        "explanation": "Syntax concerns how words are ordered and grouped into phrases and sentences."
+      },
+      {
+        "id": "a1q9",
+        "number": 9,
+        "topic": "Pragmatics",
+        "marks": 1,
+        "prompt": "______ deals with appropriate use of polite and indirect language.",
+        "options": [
+          "Pragmatics",
+          "Morphology",
+          "Phonetics and phonology",
+          "Syntax"
+        ],
+        "correct": 0,
+        "explanation": "Pragmatics studies meaning in context, including politeness, indirect requests and speaker intentions."
+      },
+      {
+        "id": "a1q10",
+        "number": 10,
+        "topic": "Finite-state automata",
+        "marks": 1,
+        "prompt": "FSA algorithms will fail whenever _____.",
+        "options": [
+          "There is no legal transition for given combination of state and input",
+          "There is no legal transition for either state or input",
+          "There is no transition for given combination of state and input",
+          "There is legal transition for given combination of state and input"
+        ],
+        "correct": 0,
+        "explanation": "The expected assignment wording is no legal transition for the given state/input pair. In a deterministic recognizer, a missing transition rejects that input; a complete DFA may instead transition to a dead state."
+      },
+      {
+        "id": "a1q11",
+        "number": 11,
+        "topic": "Regular expressions",
+        "marks": 2,
+        "prompt": "Following is true about regular expressions:\n\nA: Is a language for specifying text search string.\nB: Is a formula in special language that is used for specifying simple classes of strings.\nC: Is an algebraic notation for characterizing a set of strings.\nD: Can be used to define a language in a formal way.",
+        "options": [
+          "A & D",
+          "A, B, C & D",
+          "A & B",
+          "A, B & C"
+        ],
+        "correct": 1,
+        "explanation": "All four statements describe regular expressions: they specify string patterns and formally characterize regular languages."
+      },
+      {
+        "id": "a1q12",
+        "number": 12,
+        "topic": "Finite-state automata",
+        "marks": 2,
+        "prompt": "Assertion (A): FSA rejected an input string if it fails to accept the input string.\n\nReason (R): FSA runs out of input string or there is no match for some arc of the FSA.",
+        "options": [
+          "A is true but R is false.",
+          "Both A and R are false.",
+          "Both A and R are true but R is NOT the correct explanation of A.",
+          "Both A and R are true and R is the correct explanation of A."
+        ],
+        "correct": 3,
+        "explanation": "The assignment accepts both as true with R explaining A. Precisely, running out of input causes rejection only if the current state is non-accepting; a missing transition also prevents acceptance in a deterministic recognizer."
+      },
+      {
+        "id": "a1q13",
+        "number": 13,
+        "topic": "Deterministic FSA",
+        "marks": 2,
+        "prompt": "Assertion (A): A deterministic FSA has to decide what to do for any input.\n\nReason (R): A deterministic FSA has no choice points.",
+        "options": [
+          "Both A and R are true and R is the correct explanation of A.",
+          "A is false but R is true.",
+          "Both A and R are false.",
+          "Both A and R are true but R is NOT the correct explanation of A."
+        ],
+        "correct": 1,
+        "explanation": "Likely intended correction: A is false and R is true. A deterministic FSA has at most one legal next transition for each state/input pair, so it does not choose between alternatives. The quiz rejected the original both-true explanation; the official replacement key was not shown."
+      },
+      {
+        "id": "a1q14",
+        "number": 14,
+        "topic": "Morphology",
+        "marks": 1,
+        "prompt": "______ is the minimal meaning bearing unit in a language.",
+        "options": [
+          "Morphemes",
+          "Syntax",
+          "Morphology",
+          "Pragmatics"
+        ],
+        "correct": 0,
+        "explanation": "A morpheme is the smallest meaningful grammatical unit, e.g. un- and happy in unhappy."
+      },
+      {
+        "id": "a1q15",
+        "number": 15,
+        "topic": "Affixes",
+        "marks": 4,
+        "prompt": "Match the affixes to their meaning:\n\nA: Prefixes\nB: Suffixes\nC: Infixes\nD: Circumfixes\n\n1. Precede and follow the stem\n2. Precede the stem\n3. Inserted into the stem\n4. Follow the stem",
+        "options": [
+          "A : 4, B : 1, C : 3, D : 2",
+          "A : 4, B : 1, C : 2, D : 3",
+          "A : 2, B : 4, C : 3, D : 1",
+          "A : 3, B : 1, C : 2, D : 4"
+        ],
+        "correct": 2,
+        "explanation": "Prefix → before; suffix → after; infix → inside; circumfix → surrounds the stem."
+      },
+      {
+        "id": "a1q16",
+        "number": 16,
+        "topic": "Morphology",
+        "marks": 2,
+        "prompt": "Assertion (A): Prefixes and suffixes are called concatenative morphology.\n\nReason (R): A word of prefix or suffix type has many morphemes concatenated together.",
+        "options": [
+          "Both A and R are true and R is the correct explanation of A.",
+          "Both A and R are true but R is NOT the correct explanation of A.",
+          "A is false but R is true.",
+          "Both A and R are false."
+        ],
+        "correct": 0,
+        "explanation": "Concatenative morphology forms words by joining morphemes in sequence, such as re + write + ing."
+      }
+    ]
+  },
+  {
+    "id": "a2",
+    "title": "Assignment 02",
+    "subtitle": "Coming soon",
+    "questions": []
+  },
+  {
+    "id": "a3",
+    "title": "Assignment 03",
+    "subtitle": "Coming soon",
+    "questions": []
+  }
+]

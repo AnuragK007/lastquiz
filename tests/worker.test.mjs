@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const worker=(await import('data:text/javascript;base64,'+fs.readFileSync(new URL('../worker.js',import.meta.url)).toString('base64'))).default;
+const bank=JSON.parse(fs.readFileSync(new URL('../questions.json',import.meta.url)));
+let board={schema:1,players:{},runs:{}},sha=0,conflict=0,puts=0;
+const env={GITHUB_TOKEN:'fake-token',GITHUB_OWNER:'owner',GITHUB_REPO:'repo',SITE_ORIGIN:'https://owner.github.io',SITE_BRANCH:'main',DATA_BRANCH:'leaderboard'};
+const b64=x=>Buffer.from(JSON.stringify(x)).toString('base64');
+globalThis.fetch=async (url,o)=>{assert.match(url,/api.github.com/);assert.equal(o.headers.Authorization,'Bearer fake-token');if(o.method==='GET'){let f=url.includes('questions.json')?bank:board;assert.ok(url.includes('ref='+(f===bank?'main':'leaderboard')));return Response.json({sha:String(sha),encoding:'base64',content:b64(f)})}const body=JSON.parse(o.body);assert.equal(body.branch,'leaderboard');if(conflict){conflict--;return new Response('',{status:409})}if(body.sha!==String(sha))return new Response('',{status:409});board=JSON.parse(Buffer.from(body.content,'base64').toString());sha++;puts++;return Response.json({ok:true})};
+async function call(path,body,origin=env.SITE_ORIGIN){let res=await worker.fetch(new Request('https://test.workers.dev'+path,{method:body?'POST':'GET',headers:{Origin:origin,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})}),env);return [res.status,await res.json()]}
+let [status,initial]=await call('/leaderboard?level=a1');assert.equal(status,200);assert.equal(initial.maxScore,20);assert.equal(initial.rows.length,0);let t=1000000000;Date.now=()=>t;
+const p=(username)=>({username,playerId:crypto.randomUUID(),secret:crypto.randomUUID()+crypto.randomUUID(),runId:crypto.randomUUID(),level:'a1',version:initial.version});
+const a=p('Alpha'),b=p('Beta');const all=Object.fromEntries(bank[0].questions.map(q=>[q.id,q.correct]));
+assert.equal((await call('/start',a,'https://evil.example'))[0],403);
+conflict=1;assert.equal((await call('/start',a))[0],200);assert.equal(puts,1);assert.equal((await call('/start',a))[0],200);assert.equal(puts,1);
+assert.equal((await call('/start',{...p('alpha')}))[0],409);
+assert.equal((await call('/start',{...a,secret:b.secret,runId:crypto.randomUUID()}))[0],403);
+t+=40000;assert.equal((await call('/finish',{...a,answers:{a1q4:20}}))[0],400);
+let [code,r]=await call('/finish',{...a,answers:all});assert.equal(code,200);assert.equal(r.score,20);assert.equal(r.timeMs,40000);let prev=puts;t+=5000;assert.equal((await call('/finish',{...a,answers:{}}))[1].duplicate,true);assert.equal(puts,prev);
+assert.equal((await call('/start',b))[0],200);t+=20000;assert.equal((await call('/finish',{...b,answers:all}))[1].score,20);
+const a2={...a,runId:crypto.randomUUID()};assert.equal((await call('/start',a2))[0],200);t+=6000;assert.equal((await call('/finish',{...a2,answers:{a1q4:2}}))[1].score,1);
+const a3={...a,runId:crypto.randomUUID()};assert.equal((await call('/start',a3))[0],200);t+=10000;assert.equal((await call('/finish',{...a3,answers:all}))[1].timeMs,10000);
+const a4={...a,runId:crypto.randomUUID()};assert.equal((await call('/start',a4))[0],200);
+let rows=(await call('/leaderboard?level=a1'))[1].rows;assert.equal(rows[0].username,'Alpha');assert.equal(rows[0].attempts,4);assert.equal(rows[0].completed,3);assert.equal(rows[0].perfect,2);assert.equal(rows[0].bestTimeMs,10000);assert.equal(rows[1].username,'Beta');assert.equal(rows[0].totalTimeMs,56000);assert.ok(!JSON.stringify(board).includes(a.secret));assert.ok(!JSON.stringify(rows).includes('secretHash'));
+assert.equal((await call('/start',{...p('Gamma'),version:'0'.repeat(64)}))[0],409);assert.equal((await call('/leaderboard?level=a2'))[0],400);
+console.log('PASS: empty board, conflict retry, idempotency, duplicate nickname, player key, origin, answer bounds, score/time, tie-breaking, personal best, abandoned attempts, version isolation, no plaintext secret.');
